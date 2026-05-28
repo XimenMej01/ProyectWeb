@@ -1,0 +1,58 @@
+/* Paleta de verdes */
+:root {
+    --verde-bosque: #228B22;
+    --verde-esmeralda: #50C878;
+    --verde-menta: #AEEBCB;
+    --verde-oliva: #708238;
+    --verde-salvia: #B2AC88;
+    --verde-claro: #C5DE96;
+}
+
+body {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+.cascading-right {
+    margin-right: -50px;
+}
+
+@media (max-width: 991.98px) {
+    .cascading-right {
+        margin-right: 0;
+    }
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+}
+
+.form-floating > label {
+    color: #5e6f5e;
+}
+
+.form-control:focus {
+    border-color: var(--verde-bosque);
+    box-shadow: 0 0 0 0.2rem rgba(34, 139, 34, 0.25);
+}
+
+.btn {
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background-color: #1a6b1a !important;
+    transform: scale(1.02);
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-left: 4px solid #dc3545;
+    border-radius: 0.75rem;
+}

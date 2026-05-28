@@ -1,0 +1,70 @@
+:root {
+    --verde-oscuro: #0B3D2E;
+    --verde-medio: #1B5E3F;
+    --verde-claro: #2E7D4B;
+    --verde-fondo: #E8F5E9;
+    --blanco: #ffffff;
+    --gris-claro: #f8f9fa;
+}
+
+.modulo-usuarios .titulo-modulo {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+}
+
+.modulo-usuarios .btn-moderno {
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.modulo-usuarios .btn-moderno:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.modulo-usuarios .bg-verde-suave {
+    background-color: var(--verde-medio) !important;
+}
+
+.modulo-usuarios .borde-redondeado {
+    border-radius: 1rem;
+    border: none;
+}
+
+.modulo-usuarios .foto-circular {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50% !important;
+    border: 3px solid var(--verde-claro);
+}
+
+.modulo-usuarios .sombra-suave {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    border-radius: 0.75rem;
+}
+
+/* DataTables personalización */
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    border-radius: 0.375rem;
+    border: 1px solid #ced4da;
+    padding: 0.25rem 0.5rem;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+    padding: 0.375rem 0.75rem;
+}
+
+.table thead th {
+    background-color: var(--gris-claro);
+    font-weight: 600;
+    color: var(--verde-oscuro);
+}
+
+.badge-estado {
+    font-size: 0.9em;
+    padding: 0.4em 0.8em;
+    border-radius: 30px;
+}

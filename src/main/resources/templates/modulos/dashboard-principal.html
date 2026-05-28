@@ -1,0 +1,101 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Dashboard</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item active">Resumen del sistema</li>
+    </ol>
+
+    <div class="row">
+        <!-- Tarjeta: Total Usuarios -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card bg-success text-white shadow-sm h-100">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <div class="small fw-semibold">Total Usuarios</div>
+                            <div class="display-6 fw-bold" id="totalUsuarios">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                            </div>
+                        </div>
+                        <div class="col-4 text-end">
+                            <i class="fas fa-users fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-success bg-opacity-25 small">
+                    <i class="fas fa-sync-alt me-1"></i> Actualización automática
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta: Perfiles Activos -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card bg-info text-white shadow-sm h-100">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <div class="small fw-semibold">Perfiles Activos</div>
+                            <div class="display-6 fw-bold" id="totalPerfilesActivos">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                            </div>
+                        </div>
+                        <div class="col-4 text-end">
+                            <i class="fas fa-user-tag fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-info bg-opacity-25 small">
+                    <i class="fas fa-sync-alt me-1"></i> Actualización automática
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta: Total Productos -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card bg-warning text-dark shadow-sm h-100">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <div class="small fw-semibold">Total Productos</div>
+                            <div class="display-6 fw-bold" id="totalProductos">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                            </div>
+                        </div>
+                        <div class="col-4 text-end">
+                            <i class="fas fa-boxes fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-warning bg-opacity-25 small">
+                    <i class="fas fa-sync-alt me-1"></i> Actualización automática
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta: Total Categorías -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card bg-secondary text-white shadow-sm h-100">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <div class="small fw-semibold">Total Categorías</div>
+                            <div class="display-6 fw-bold" id="totalCategorias">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                            </div>
+                        </div>
+                        <div class="col-4 text-end">
+                            <i class="fas fa-tags fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-secondary bg-opacity-25 small">
+                    <i class="fas fa-sync-alt me-1"></i> Actualización automática
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script th:src="@{/js/dashboard.js}"></script>
+</html>

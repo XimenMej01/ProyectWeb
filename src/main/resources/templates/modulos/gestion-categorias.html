@@ -1,0 +1,67 @@
+<div>
+    <h2 class="mb-4 titulo-modulo">
+        <i class="fas fa-tags me-2"></i>Gestión de Categorías
+    </h2>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button id="btnNuevaCategoria" class="btn btn-success btn-moderno">
+            <i class="fas fa-plus-circle me-1"></i> Nueva Categoría
+        </button>
+    </div>
+
+    <div class="table-responsive sombra-suave">
+        <table id="tabla-categorias" class="table table-striped table-hover w-100 align-middle">
+            <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Modal Crear / Editar Categoría -->
+    <div class="modal fade" id="categoriaModal" tabindex="-1" aria-labelledby="categoriaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content borde-redondeado">
+                <div class="modal-header bg-verde-suave text-white">
+                    <h5 class="modal-title" id="categoriaModalLabel">Nueva Categoría</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formCategoria">
+                        <input type="hidden" id="categoriaId">
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nombre" required maxlength="100" autocomplete="off">
+                        </div>
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="descripcion" rows="2" maxlength="255"></textarea>
+                        </div>
+                        <div class="mb-3" id="contenedorEstadoCategoria" style="display: none;">
+                            <label class="form-label">Estado</label>
+                            <select class="form-select" id="estadoCategoria">
+                                <option value="1">Activo</option>
+                                <option value="0">Inactivo</option>
+                            </select>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" id="btnGuardarCategoria" class="btn btn-success btn-moderno">
+                                <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                                <span class="button-text">Guardar</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/gestion-categorias.js}"></script>

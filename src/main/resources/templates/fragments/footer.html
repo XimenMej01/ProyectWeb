@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<footer th:fragment="footer" class="bg-dark text-white mt-5 py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5>FarmaSys</h5>
+                <p>Tu botica de confianza</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <div id="footer-redes-container">
+                    <!-- Aquí se cargarán dinámicamente los íconos de las redes sociales activas -->
+                    <div class="spinner-border text-light spinner-border-sm" role="status"></div>
+                    <span class="ms-2">Cargando redes...</span>
+                </div>
+            </div>
+        </div>
+        <hr class="bg-secondary">
+        <div class="text-center small">
+            &copy; 2026 FarmaSys - Todos los derechos reservados
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Función global para actualizar el footer con las redes activas
+    window.actualizarFooterRedes = async function() {
+        const container = document.getElementById('footer-redes-container');
+        if (!container) return;
+        try {
+            // Endpoint público (no requiere autenticación)
+            const resp = await fetch('/api/redes-sociales/activas', { credentials: 'include' });
+            if (!resp.ok) throw new Error('Error al obtener redes sociales');
+            const redes = await resp.json();
+            if (redes.length === 0) {
+                container.innerHTML = '<span class="text-muted">No hay redes sociales configuradas</span>';
+                return;
+            }
+            let html = '<div class="d-flex justify-content-md-end gap-3 flex-wrap">';
+            redes.forEach(red => {
+                const iconoClase = red.icono && red.icono.trim() !== '' ? red.icono : 'fas fa-link';
+                html += `<a href="${red.url}" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none" title="${red.nombre}">
+                            <i class="${iconoClase} fa-2x"></i>
+                         </a>`;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        } catch (error) {
+            console.error('Error cargando redes sociales en footer:', error);
+            container.innerHTML = '<span class="text-danger">Error al cargar redes</span>';
+        }
+    };
+
+    // Cargar redes cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.actualizarFooterRedes) window.actualizarFooterRedes();
+    });
+</script>
+</html>

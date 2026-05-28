@@ -1,0 +1,111 @@
+/* variables globales*/
+:root {
+    --verde-oscuro: #0B3D2E;
+    --verde-medio: #1B5E3F;
+    --verde-claro: #2E7D4B;
+    --verde-fondo: #E8F5E9;
+    --blanco: #ffffff;
+    --gris-claro: #f8f9fa;
+}
+
+.bg-dark-green {
+    background-color: var(--verde-oscuro);
+}
+
+/* SIDEBA */
+.sidebar {
+    background: linear-gradient(180deg, var(--verde-oscuro) 0%, var(--verde-medio) 100%);
+    min-height: calc(100vh - 56px);
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar .nav-link {
+    color: rgba(255,255,255,0.85);
+    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    margin: 0.2rem 0;
+    transition: all 0.2s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255,255,255,0.15);
+    color: white;
+    transform: translateX(3px);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--verde-claro);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* MÓDULO GESTIÓN DE USUARIOS  */
+.titulo-modulo {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border-left: 5px solid var(--verde-claro);
+    padding-left: 15px;
+}
+
+.btn-moderno {
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.btn-moderno:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.bg-verde-suave {
+    background-color: var(--verde-medio) !important;
+}
+
+.borde-redondeado {
+    border-radius: 1rem;
+    border: none;
+}
+
+.foto-circular {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50% !important;
+    border: 3px solid var(--verde-claro);
+}
+
+.sombra-suave {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    border-radius: 0.75rem;
+}
+
+/* DataTables personalización */
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    border-radius: 0.375rem;
+    border: 1px solid #ced4da;
+    padding: 0.25rem 0.5rem;
+}
+
+.table thead th {
+    background-color: var(--gris-claro);
+    font-weight: 600;
+    color: var(--verde-oscuro);
+}
+
+.badge-estado {
+    font-size: 0.9em;
+    padding: 0.4em 0.8em;
+    border-radius: 30px;
+}
+
+/* RESPONSIVE  */
+@media (max-width: 768px) {
+    .sidebar {
+        min-height: auto;
+    }
+    .contenido-principal {
+        padding: 1rem;
+    }
+}
